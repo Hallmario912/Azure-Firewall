@@ -13,37 +13,37 @@ I deployed a hub-and-spoke network with Bicep and investigated why a private Lin
 | Firewall diagnostics | Application rule events sent to the resource-specific `AZFWApplicationRule` table |
 | Test path | Azure VM Run Command executed the same HTTPS probes before and after the fix |
 
-![Successful firewall deployment and resource inventory](screenshots/01-firewall-deployment.webp)
+![Successful firewall deployment and resource inventory](01-firewall-deployment.webp)
 
 ## Incident and root cause
 
 The VM could not reach either test domain. Both curl probes returned HTTP `000` with exit code `35`. The firewall recorded both connections as denied because no rule matched.
 
-![Baseline HTTPS probes fail for both domains](screenshots/03-baseline-egress.webp)
+![Baseline HTTPS probes fail for both domains](03-baseline-egress.webp)
 
 The application rule for `example.com` used source CIDR `10.14.2.0/24`. The VM’s source address, `10.14.1.4`, belongs to `10.14.1.0/24`, so its connection did not match the allow rule.
 
-![Original firewall source range alongside the actual workload subnet and VM address](screenshots/05-source-subnet-mismatch.webp)
+![Original firewall source range alongside the actual workload subnet and VM address](05-source-subnet-mismatch.webp)
 
-![Baseline firewall logs show both domains denied by default](screenshots/06-baseline-firewall-denies.webp)
+![Baseline firewall logs show both domains denied by default](06-baseline-firewall-denies.webp)
 
 ## Fix and verification
 
 I updated the Bicep application rule to reference the existing `workloadPrefix` variable. I redeployed the policy and checked that the live allow rule used `10.14.1.0/24` for `example.com`.
 
-![Live rule shows the workload source range for the approved destination](screenshots/08-live-rule-corrected.webp)
+![Live rule shows the workload source range for the approved destination](08-live-rule-corrected.webp)
 
 | HTTPS destination | Baseline | After correction | Firewall decision after correction |
 | --- | --- | --- | --- |
 | `example.com` | HTTP `000`, curl exit `35` | HTTP `200`, curl exit `0` | Allow via `allow-approved-https` |
 | `example.org` | HTTP `000`, curl exit `35` | HTTP `000`, curl exit `35` | Deny by default |
 
-![Post-fix HTTPS results from the spoke VM](screenshots/09-post-fix-egress.webp)
+![Post-fix HTTPS results from the spoke VM](09-post-fix-egress.webp)
 
-![Post-fix application rule logs show the allow and deny decisions](screenshots/10-post-fix-firewall-logs.webp)
+![Post-fix application rule logs show the allow and deny decisions](10-post-fix-firewall-logs.webp)
 
 ## Cleanup
 
 I deleted the dedicated firewall resource group, `rg-az104-p14-firewall`. Azure CLI returned `false` for `az group exists`, confirming cleanup.
 
-![Azure CLI verifies that the firewall lab resource group no longer exists](screenshots/11-cleanup-verified.webp)
+![Azure CLI verifies that the firewall lab resource group no longer exists](11-cleanup-verified.webp)
