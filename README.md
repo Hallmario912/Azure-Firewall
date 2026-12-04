@@ -38,7 +38,7 @@ I updated the Bicep application rule to reference the existing `workloadPrefix` 
 | `example.com` | HTTP `000`, curl exit `35` | HTTP `200`, curl exit `0` | Allow via `allow-approved-https` |
 | `example.org` | HTTP `000`, curl exit `35` | HTTP `000`, curl exit `35` | Deny by default |
 
-![Post-fix HTTPS results from the spoke VM](09-post-fix-egress.webp)
+![Post-fix HTTPS results from the spoke VM](09-post-fix-egress.png)
 
 ![Post-fix application rule logs show the allow and deny decisions](10-post-fix-firewall-logs.webp)
 
