@@ -112,6 +112,8 @@ az group exists --name rg-p14-phase2
 
 Final verification returned `false`, confirming the lab resource group was deleted. A subsequent Azure portal inventory check showed no remaining Project 14 resources. Cleanup screenshots are not included in this repository yet.
 
+![Resource group deletion verified](14%20resorce%20group%20delete%20and%20confirm.png)
+
 ## Key takeaways
 
 - Validated signature-level Azure Firewall Premium IDPS behavior with controlled before/after testing.
