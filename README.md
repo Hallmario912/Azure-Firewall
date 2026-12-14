@@ -47,3 +47,9 @@ I updated the Bicep application rule to reference the existing `workloadPrefix` 
 I deleted the dedicated firewall resource group, `rg-az104-p14-firewall`. Azure CLI returned `false` for `az group exists`, confirming cleanup.
 
 ![Azure CLI verifies that the firewall lab resource group no longer exists](11-cleanup-verified.webp)
+
+## FinOps — cost planning and resource lifecycle
+
+- Original planning estimate (December 2026): Azure Firewall Premium at approximately $1.75/hour, or $3.50 for two hours of firewall deployment, before supporting VM, public IP, traffic and log-ingestion charges. This is a historical estimate, not a current price quote or measured bill.
+- Retrospective project cost: approximately **$4–$5**, based on my recollection of Project 14 spending; the exact billed amount and allocation between phases were not verified. This figure is not a separate charge for each phase.
+- Cost control: limited the deployment to the validation window and verified deletion of the dedicated resource group. Preparing IaC and test commands locally before deployment is an opportunity to reduce future billable runtime; no savings have been measured.
