@@ -121,3 +121,7 @@ Final verification returned `false`, confirming the lab resource group was delet
 - Distinguished a network rule permitting a connection from IDPS blocking its response.
 - Practiced troubleshooting, change implementation, rollback and service validation.
 - Used a benign informational signature to demonstrate prevention without actual malware. Blocking this low-severity signature is a lab-specific test, not a general production recommendation.
+
+## FinOps — controlled testing and cleanup
+
+Firewall Premium and supporting VMs, public IP resources, traffic and Log Analytics can generate consumption charges. I kept testing scoped to a benign signature and verified deletion of the dedicated Phase 2 resource group after validation. The retrospective Project 14 cost recollection is approximately $4–$5 overall, with no verified phase-specific breakdown; see the [project-level cost note](../README.md#finops--cost-planning-and-resource-lifecycle). No separate Phase 2 cost or measured savings are claimed.
