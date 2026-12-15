@@ -1,3 +1,5 @@
+![Azure Firewall Premium — Phase 1](assets/Azure%20Firewall%20Premium_%20Phase%201.png)
+
 # Project 14 — Azure Firewall Premium egress troubleshooting
 
 I deployed a hub-and-spoke network with Bicep and investigated why a private Linux VM could not reach an approved HTTPS destination. I corrected the firewall policy source range and verified the result from the VM and in Azure Monitor.
