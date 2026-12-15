@@ -1,3 +1,5 @@
+![Azure Firewall Premium — Phase 2](../assets/Azure-Firewall-Premium-Phase-2.jpg)
+
 # Project 14 – Phase 2 | Azure Firewall Premium IDPS
 
 **Objective:** Validate intrusion detection, signature-level prevention, and service restoration through a controlled firewall policy change in an isolated Azure lab.
