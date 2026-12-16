@@ -6,6 +6,16 @@
 
 **Status:** Technical validation and resource cleanup verified.
 
+## Results at a glance
+
+I changed one IDPS signature from **Alert** to **Alert and Deny**. The same HTTP request went from **200 OK** to a **timeout**, and Log Analytics recorded a drop for that signature. After I switched back to **Alert**, the request returned **200 OK** again.
+
+| Test | HTTP outcome | Bytes received | IDPS evidence |
+|---|---|---:|---|
+| Alert baseline | 200 OK | 68 | Alert |
+| Alert and Deny | 15-second timeout | 0 | Drop |
+| Rollback to Alert | 200 OK | 68 | Connectivity restored; fresh alert not separately verified |
+
 ## Architecture
 
 ```mermaid
@@ -95,12 +105,6 @@ Changed the signature back to **Alert** and applied the policy. This restored th
 ![Rollback policy update](12-rollback-mode.webp)
 
 ![Restored HTTP connectivity](13-restored-transfer.webp)
-
-| Test | HTTP outcome | Bytes received | IDPS evidence |
-|---|---|---:|---|
-| Alert baseline | 200 OK | 68 | Alert |
-| Alert and Deny | 15-second timeout | 0 | Drop |
-| Rollback to Alert | 200 OK | 68 | Connectivity restored; fresh alert not separately verified |
 
 ## 7. Resource cleanup
 
